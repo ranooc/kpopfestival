@@ -1,0 +1,5 @@
+---
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/arthilleu/public_html/kpopfestival.eu/
+    - /bin/cp -R index.html img .htaccess $DEPLOYPATH
