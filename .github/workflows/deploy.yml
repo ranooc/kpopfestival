@@ -9,16 +9,18 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - name: Prijenos datoteka preko FTP-a
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: ${{ secrets.FTP_SERVER }}
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
-          server-dir: ./
-          exclude: |
-            **/.git*
-            **/.git*/**
-            README.md
+      - name: cPanel povlači novu verziju i objavljuje je
+        env:
+          HOST: ${{ secrets.CPANEL_HOST }}
+          USER: ${{ secrets.CPANEL_USER }}
+          TOKEN: ${{ secrets.CPANEL_TOKEN }}
+        run: |
+          set -e
+          API="https://$HOST:2083/execute"
+          REPO="/home/arthilleu/repositories/kpopfestival"
+          curl -sS -H "Authorization: cpanel $USER:$TOKEN" "$API/VersionControl/update" \
+            --data-urlencode "repository_root=$REPO" --data-urlencode "branch=main" | tee u.json
+          grep -q '"status":1' u.json
+          curl -sS -H "Authorization: cpanel $USER:$TOKEN" "$API/VersionControlDeployment/create" \
+            --data-urlencode "repository_root=$REPO" | tee d.json
+          grep -q '"status":1' d.json
