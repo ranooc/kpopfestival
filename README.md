@@ -1,16 +1,17 @@
 # kpopfestival.eu
 
-Web K-POP Festivala Croatia (Arena Pula, 7. 8. 2027.). Organizator: Art Hill.
+Web K-POP Festivala Croatia (Arena Pula, 7. 8. 2027.).
 
-Statična stranica: `index.html` i mapa `img/`. Bez builda.
+Statična stranica bez builda: `index.html`, `pravno.html` (impresum, privatnost, kolačići, uvjeti), `consent.js` (privola za kolačiće), `img/`, `fonts/` (fontovi na vlastitom poslužitelju).
 
 ## Objava
-Svaki push na granu `main` automatski prenosi datoteke na cPanel preko FTP-a
-(`.github/workflows/deploy.yml`). Potrebne tajne u GitHubu
-(Settings → Secrets and variables → Actions):
+Push na `main` pokreće `.github/workflows/deploy.yml`: cPanel povuče repozitorij i kopira datoteke prema `.cpanel.yml`.
 
-- `FTP_SERVER` – npr. `ftp.kpopfestival.eu` ili adresa poslužitelja s cPanela
-- `FTP_USERNAME` – FTP račun ograničen na mapu domene
-- `FTP_PASSWORD`
+## Analitika i oglasi
+Ne dodavati skripte izravno u HTML. Učitavati ih samo uz privolu:
 
-Ručno pokretanje: Actions → Objava na cPanel → Run workflow.
+```js
+kpfConsent.when('analytics', () => { /* npr. Google Analytics */ });
+kpfConsent.when('marketing', () => { /* npr. Meta Pixel */ });
+```
+Nakon dodavanja dopuniti tablicu kolačića u `pravno.html`.
