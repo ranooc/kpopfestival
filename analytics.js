@@ -56,6 +56,7 @@
     if (!a) return;
     var href = a.getAttribute('href') || '';
     if (/entrio\.hr/.test(href)) ev('kpf_ticket_click', { link_location: where(a), link_url: href });
+    else if (/facebook\.com|instagram\.com/.test(href)) ev('kpf_social_click', { network: /instagram/.test(href) ? 'instagram' : 'facebook', link_location: where(a) });
     else if (href === '#ulaznice') ev('kpf_tickets_section', { link_location: where(a) });
     else if (a.id === 'l-hr' || a.id === 'l-en') ev('kpf_language', { language: a.id.slice(2) });
     else if (a.classList.contains('pc')) ev('kpf_photocard', { card: a.dataset.id || '' });
